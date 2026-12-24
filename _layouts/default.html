@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ '/assets/css/academic-homepage.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/academic-homepage.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body>
     {% include navbar.html %}
