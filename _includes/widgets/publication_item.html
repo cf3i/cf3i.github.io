@@ -1,33 +1,29 @@
 {% assign item = include.item %}
-{% assign arxiv_metadata = nil %}
+{% assign metadata = nil %}
 {% if item.arxiv_id %}
-  {% assign arxiv_metadata = site.data.arxiv[item.arxiv_id] %}
+  {% assign metadata = site.data.arxiv[item.arxiv_id] %}
 {% endif %}
-{% assign publication_title = arxiv_metadata.title | default: item.title %}
-{% assign publication_authors = arxiv_metadata.authors | default: item.authors %}
-<article class="publication-item {% if include.last %}publication-item-last{% endif %}">
-  <div class="publication-visual {{ item.visual }}" aria-hidden="true">
-    <span>{{ item.short_title }}</span>
-  </div>
-
-  <div class="publication-content">
-    <h3>{{ publication_title }}</h3>
-    <p class="publication-authors">{% include widgets/author_list.html authors=publication_authors %}</p>
-    <p class="publication-venue">
-      {% if item.peer_reviewed %}
-        <strong>{{ item.pub }} {{ item.pub_date }}</strong>
-      {% else %}
-        <i>{{ item.pub }}</i> · {{ item.pub_date }}
-      {% endif %}
-    </p>
-    {% if item.abstract %}<p class="publication-abstract">{{ item.abstract }}</p>{% endif %}
-    <div class="publication-links">
-      {% if item.arxiv_id %}
-        <a href="https://arxiv.org/abs/{{ item.arxiv_id }}" target="_blank" rel="noopener">arXiv <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      {% endif %}
-      {% for link in item.links %}
-        <a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      {% endfor %}
-    </div>
+{% assign authors = metadata.authors | default: item.authors %}
+<article>
+  <h3>{{ metadata.title | default: item.title | escape }}</h3>
+  <p class="authors">{% include widgets/author_list.html authors=authors %}</p>
+  <div class="resources">
+    {% if item.peer_reviewed %}
+      <strong>{{ item.pub }} {{ item.pub_date }}</strong>
+    {% else %}
+      <span>arXiv {{ item.pub_date }}</span>
+    {% endif %}
+    {% if item.arxiv_id %}
+      <a href="https://arxiv.org/abs/{{ item.arxiv_id }}">Paper</a>
+    {% endif %}
+    {% for link in item.links %}
+      <a href="{{ link[1] }}">{% if link[0] == "arXiv" %}Paper{% else %}{{ link[0] }}{% endif %}</a>
+    {% endfor %}
+    {% if item.abstract %}
+      <details>
+        <summary>Abstract</summary>
+        <p>{{ item.abstract }}</p>
+      </details>
+    {% endif %}
   </div>
 </article>

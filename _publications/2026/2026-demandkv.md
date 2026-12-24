@@ -3,7 +3,6 @@ title: "DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Servin
 date: 2026-12-21 00:01:00 +0800
 selected: true
 short_title: DemandKV
-visual: visual-orange
 pub: "arXiv preprint"
 pub_date: "2026"
 abstract: >-

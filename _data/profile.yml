@@ -14,11 +14,11 @@ twitter: "cfei0621"
 
 short_bio: >-
   <p>
-    I am a Ph.D. student at <a href="https://www.kaust.edu.sa/en" target="_blank" rel="noopener">KAUST</a>
+    I am a Ph.D. student in Computer Science at <a href="https://www.kaust.edu.sa/en" target="_blank" rel="noopener">KAUST</a>
     under the supervision of Prof. <a href="https://www.kalnis.org/" target="_blank" rel="noopener">Panos Kalnis</a>.
   </p>
   <p>
-    My research interests include machine learning systems, system acceleration, and distributed ML inference.
+    My research focuses on <strong>efficient LLM inference</strong> and <strong>self-evolving multi-agent systems</strong>.
   </p>
 
 portrait_url: "/assets/imags/portrait.jpg"

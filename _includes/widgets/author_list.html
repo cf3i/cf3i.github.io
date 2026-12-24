@@ -1,5 +1,5 @@
-{% assign authors = include.authors %}
-{% for author in authors %}
-  {% assign info = site.data.authors[author] %}
-  {% if info.bold %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}
-{% endfor %}
+{%- for author in include.authors -%}
+  {%- assign info = site.data.authors[author] -%}
+  {%- if info.bold -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+  {%- unless forloop.last -%}{{ ", " }}{%- endunless -%}
+{%- endfor -%}

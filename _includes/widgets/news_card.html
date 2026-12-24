@@ -1,27 +1,21 @@
-{% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" %}
-
-<section class="content-card card border-0 shadow-sm bg-white" id="news">
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">Updates</span>
-      <h2>News</h2>
+{% assign news = site.news | sort: "date" | reverse %}
+<section id="news">
+  <h2>News</h2>
+  {% for entry in news limit:include.limit %}
+    <div class="update">
+      <time datetime="{{ entry.date | date: '%F' }}">{{ entry.date | date: "%b %Y" }}</time>
+      <div>{{ entry.short | default: entry.title }}</div>
     </div>
-    <i class="fa-solid fa-satellite-dish section-icon" aria-hidden="true"></i>
-  </div>
-
-  <div class="news-list">
-    {% for year in news_by_year %}
-      <div class="news-year-group">
-        <div class="news-year">{{ year.name }}</div>
-        <div class="news-items">
-          {% for item in year.items %}
-            <article class="news-item">
-              <div>{{ item.title }}</div>
-              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %d" }}</time>
-            </article>
-          {% endfor %}
+  {% endfor %}
+  {% if news.size > include.limit %}
+    <details class="history">
+      <summary>Earlier news</summary>
+      {% for entry in news offset:include.limit %}
+        <div class="update">
+          <time datetime="{{ entry.date | date: '%F' }}">{{ entry.date | date: "%b %Y" }}</time>
+          <div>{{ entry.title }}</div>
         </div>
-      </div>
-    {% endfor %}
-  </div>
+      {% endfor %}
+    </details>
+  {% endif %}
 </section>

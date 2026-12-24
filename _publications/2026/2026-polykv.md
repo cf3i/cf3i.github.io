@@ -3,7 +3,6 @@ title: "Exploring a Layer-Wise Design Space for KV Cache Eviction"
 date: 2026-06-13 00:01:00 +0800
 selected: true
 short_title: PolyKV
-visual: visual-blue
 pub: "arXiv preprint"
 pub_date: "2026"
 abstract: >-

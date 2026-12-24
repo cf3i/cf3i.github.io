@@ -1,20 +1,9 @@
-<section class="content-card card border-0 shadow-sm bg-white" id="publications">
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">Selected work</span>
-      <h2>Publications</h2>
-    </div>
-    <a class="section-link" href="{{ '/publications/' | relative_url }}">View all <i class="fa-solid fa-arrow-right"></i></a>
+<section id="publications">
+  <div class="section-title">
+    <h2>Selected Publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">View all</a>
   </div>
-
-  <div class="publication-list">
-    {% assign years = include.publications | group_by: "pub_date" | sort: "name" | reverse %}
-    {% for year in years %}
-      {% for item in year.items %}
-        {% assign last = false %}
-        {% if forloop.last and forloop.parentloop.last %}{% assign last = true %}{% endif %}
-        {% include widgets/publication_item.html item=item last=last %}
-      {% endfor %}
-    {% endfor %}
-  </div>
+  {% for paper in include.publications %}
+    {% include widgets/publication_item.html item=paper %}
+  {% endfor %}
 </section>

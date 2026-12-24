@@ -3,25 +3,11 @@ layout: default
 title: Home
 navbar_title: Home
 ---
-
-<div class="row">
-  <aside class="col-lg-3 col-md-4">
-    {% include widgets/profile_card.html %}
-  </aside>
-
-  <div class="col-lg-9 col-md-8">
-    {% include widgets/bio_card.html %}
-
-    {% if site.data.display.homepage.show_news %}
-      {% assign count_news = site.news | size %}
-      {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-      {% endif %}
-    {% endif %}
-
-    {% if site.data.display.homepage.show_selected_publications %}
-      {% assign publications = site.publications | sort: "date" | reverse | where: "selected", true %}
-      {% include widgets/publication_card.html publications=publications %}
-    {% endif %}
-  </div>
-</div>
+{% include widgets/profile_card.html %}
+{% if site.data.display.homepage.show_news and site.news.size > 0 %}
+  {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+{% endif %}
+{% if site.data.display.homepage.show_selected_publications %}
+  {% assign papers = site.publications | sort: "date" | reverse | where: "selected", true %}
+  {% include widgets/publication_card.html publications=papers %}
+{% endif %}
