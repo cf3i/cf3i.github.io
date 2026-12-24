@@ -13,7 +13,13 @@
   <div class="publication-content">
     <h3>{{ publication_title }}</h3>
     <p class="publication-authors">{% include widgets/author_list.html authors=publication_authors %}</p>
-    <p class="publication-venue"><i>{{ item.pub }}</i> · {{ item.pub_date }}</p>
+    <p class="publication-venue">
+      {% if item.peer_reviewed %}
+        <strong>{{ item.pub }} {{ item.pub_date }}</strong>
+      {% else %}
+        <i>{{ item.pub }}</i> · {{ item.pub_date }}
+      {% endif %}
+    </p>
     {% if item.abstract %}<p class="publication-abstract">{{ item.abstract }}</p>{% endif %}
     <div class="publication-links">
       {% if item.arxiv_id %}

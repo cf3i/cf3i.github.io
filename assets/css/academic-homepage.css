@@ -332,6 +332,10 @@ h6 {
   background: linear-gradient(135deg, #5267d8, #8c5acb);
 }
 
+.visual-orange {
+  background: linear-gradient(135deg, #a84113, #ce631e);
+}
+
 .visual-blue {
   background: linear-gradient(135deg, #2677c9, #43a5c5);
 }

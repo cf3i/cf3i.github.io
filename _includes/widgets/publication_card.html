@@ -8,8 +8,13 @@
   </div>
 
   <div class="publication-list">
-    {% for item in include.publications %}
-      {% include widgets/publication_item.html item=item last=forloop.last %}
+    {% assign years = include.publications | group_by: "pub_date" | sort: "name" | reverse %}
+    {% for year in years %}
+      {% for item in year.items %}
+        {% assign last = false %}
+        {% if forloop.last and forloop.parentloop.last %}{% assign last = true %}{% endif %}
+        {% include widgets/publication_item.html item=item last=last %}
+      {% endfor %}
     {% endfor %}
   </div>
 </section>
